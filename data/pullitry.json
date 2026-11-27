@@ -55,7 +55,7 @@
   },
   {
     "id": "zwettler",
-    "nazev_zobrazovany": "Zwettler",
+    "nazev_zobrazovany": "Zwettler (1)",
     "pivovar_id": "zwettler",
     "zeme": "at",
     "fotka": "zwettler.webp",
@@ -1009,7 +1009,7 @@
   },
   {
     "id": "zlatopramen",
-    "nazev_zobrazovany": "Zlatopramen",
+    "nazev_zobrazovany": "Zlatopramen (1)",
     "pivovar_id": "zlatopramen",
     "zeme": "cz",
     "fotka": "zlatopramen.webp",
@@ -2161,7 +2161,7 @@
   },
   {
     "id": "schneider-weisse",
-    "nazev_zobrazovany": "Schneider Weisse",
+    "nazev_zobrazovany": "Schneider Weisse (1)",
     "pivovar_id": "schneider-weisse",
     "zeme": "de",
     "fotka": "schneider-weisse.webp",
@@ -2581,5 +2581,248 @@
     "fotka": "gambrinus-11.webp",
     "pridano": "2026-10-09",
     "typ": "pivovarni"
+  },
+  {
+    "id": "schneider-weisse-2",
+    "nazev_zobrazovany": "Schneider Weisse (2)",
+    "pivovar_id": "schneider-weisse",
+    "zeme": "de",
+    "fotka": "schneider-weisse-2.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "kulmbacher",
+    "nazev_zobrazovany": "Kulmbacher",
+    "pivovar_id": "kulmbacher",
+    "zeme": "de",
+    "fotka": "kulmbacher.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "feldschlosschen-dresden",
+    "nazev_zobrazovany": "Schwarzer Steiger",
+    "pivovar_id": "feldschlosschen-dresden",
+    "zeme": "de",
+    "fotka": "feldschlosschen-dresden.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "beranek",
+    "nazev_zobrazovany": "Pivovar Beránek",
+    "pivovar_id": "beranek",
+    "zeme": "cz",
+    "fotka": "beranek.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "detenice",
+    "nazev_zobrazovany": "Zámecký pivovar Dětenice",
+    "pivovar_id": "detenice",
+    "zeme": "cz",
+    "fotka": "detenice.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "pikra",
+    "nazev_zobrazovany": "Pikra Krasnojarsk",
+    "pivovar_id": "pikra",
+    "zeme": "ru",
+    "fotka": "pikra.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "afa-autobaterie-50-vyroci",
+    "nazev_zobrazovany": "AFA Autobaterie – 50. výročí",
+    "pivovar_id": null,
+    "zeme": "reklamni",
+    "fotka": "afa-autobaterie-50-vyroci.webp",
+    "pridano": "2026-11-27",
+    "typ": "reklamni"
+  },
+  {
+    "id": "schofferhofer",
+    "nazev_zobrazovany": "Schöfferhofer Weizen",
+    "pivovar_id": "schofferhofer",
+    "zeme": "de",
+    "fotka": "schofferhofer.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "kingswood-cider",
+    "nazev_zobrazovany": "Kingswood (cider)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "kingswood-cider.webp",
+    "pridano": "2026-11-27",
+    "typ": "akcni"
+  },
+  {
+    "id": "gambrinus-12",
+    "nazev_zobrazovany": "Gambrinus (12)",
+    "pivovar_id": "gambrinus",
+    "zeme": "cz",
+    "fotka": "gambrinus-12.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "augustiner",
+    "nazev_zobrazovany": "Augustiner-Bräu München",
+    "pivovar_id": "augustiner",
+    "zeme": "de",
+    "fotka": "augustiner.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "raven-3",
+    "nazev_zobrazovany": "Raven (3)",
+    "pivovar_id": "raven",
+    "zeme": "cz",
+    "fotka": "raven-3.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "smadny-mnich",
+    "nazev_zobrazovany": "Smädný mních",
+    "pivovar_id": "smadny-mnich",
+    "zeme": "sk",
+    "fotka": "smadny-mnich.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "zwettler-2",
+    "nazev_zobrazovany": "Zwettler (2)",
+    "pivovar_id": "zwettler",
+    "zeme": "at",
+    "fotka": "zwettler-2.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "lang-brau",
+    "nazev_zobrazovany": "Lang Bräu Schönbrunn",
+    "pivovar_id": "lang-brau",
+    "zeme": "de",
+    "fotka": "lang-brau.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "zlatopramen-2",
+    "nazev_zobrazovany": "Zlatopramen (2)",
+    "pivovar_id": "zlatopramen",
+    "zeme": "cz",
+    "fotka": "zlatopramen-2.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "zvikov",
+    "nazev_zobrazovany": "Pivovarský dvůr Zvíkov",
+    "pivovar_id": "zvikov",
+    "zeme": "cz",
+    "fotka": "zvikov.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "staropramen-10",
+    "nazev_zobrazovany": "Staropramen Velvet (10)",
+    "pivovar_id": "staropramen",
+    "zeme": "cz",
+    "fotka": "staropramen-10.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "thurn-und-taxis",
+    "nazev_zobrazovany": "Thurn und Taxis",
+    "pivovar_id": "thurn-und-taxis",
+    "zeme": "de",
+    "fotka": "thurn-und-taxis.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "rozmberk",
+    "nazev_zobrazovany": "Pivovar Rožmberk",
+    "pivovar_id": "rozmberk",
+    "zeme": "cz",
+    "fotka": "rozmberk.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "landskron-3",
+    "nazev_zobrazovany": "Landskron (3)",
+    "pivovar_id": "landskron",
+    "zeme": "de",
+    "fotka": "landskron-3.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "hadmerslebener",
+    "nazev_zobrazovany": "Hadmerslebener Kloster-Pils",
+    "pivovar_id": "hadmerslebener",
+    "zeme": "de",
+    "fotka": "hadmerslebener.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "beer-sprite",
+    "nazev_zobrazovany": "Beer Sprite",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "beer-sprite.webp",
+    "pridano": "2026-11-27",
+    "typ": "akcni"
+  },
+  {
+    "id": "clausthaler",
+    "nazev_zobrazovany": "Clausthaler",
+    "pivovar_id": "clausthaler",
+    "zeme": "de",
+    "fotka": "clausthaler.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "freiberger",
+    "nazev_zobrazovany": "Freiberger",
+    "pivovar_id": "freiberger",
+    "zeme": "de",
+    "fotka": "freiberger.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "edelweiss",
+    "nazev_zobrazovany": "Edelweiss",
+    "pivovar_id": "edelweiss",
+    "zeme": "at",
+    "fotka": "edelweiss.webp",
+    "pridano": "2026-11-27",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "statt-blumen-vtipny-pullitr",
+    "nazev_zobrazovany": "Statt Blumen (vtipný půllitr)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "statt-blumen-vtipny-pullitr.webp",
+    "pridano": "2026-11-27",
+    "typ": "akcni"
   }
 ]

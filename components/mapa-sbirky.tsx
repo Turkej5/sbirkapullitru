@@ -27,7 +27,7 @@ export type MapaBod = {
   zeme: Zeme;
   x: number;
   y: number;
-  vlozka: boolean;
+  vlozka: string | null;
 };
 
 export type MapaPohled = {
@@ -35,7 +35,7 @@ export type MapaPohled = {
   nazev: string;
   vyrez: Vyrez;
   meritko: number;
-  vlozka: { vyrez: Vyrez; popis: string } | null;
+  vlozky: { klic: string; vyrez: Vyrez; popis: string; podklad?: string }[];
 };
 
 const VELIKOSTI_LEGENDY = [1, 5, 10];
@@ -92,7 +92,7 @@ export default function MapaSbirky({
   const [, startTransition] = useTransition();
   const [aktivni, setAktivni] = useState<{
     id: string;
-    vlozka: boolean;
+    vlozka: string | null;
   } | null>(null);
   const [zoom, setZoom] = useState<{ klic: string; vyrez: Vyrez } | null>(null);
   const [napoveda, setNapoveda] = useState(false);
@@ -296,11 +296,18 @@ export default function MapaSbirky({
     [body],
   );
   const hlavniBody = serazene.filter((b) => !b.vlozka && vRozsahu(b, vyrez));
-  const vlozkaBody =
-    pohled.vlozka && !jePriblizeno
-      ? serazene.filter((b) => b.vlozka && vRozsahu(b, pohled.vlozka!.vyrez))
-      : [];
-  const pocetVPohledu = hlavniBody.length + vlozkaBody.length;
+  const vlozky = jePriblizeno
+    ? []
+    : pohled.vlozky
+        .map((v) => ({
+          ...v,
+          body: serazene.filter(
+            (b) => b.vlozka === v.klic && vRozsahu(b, v.vyrez),
+          ),
+        }))
+        .filter((v) => v.body.length > 0);
+  const pocetVPohledu =
+    hlavniBody.length + vlozky.reduce((n, v) => n + v.body.length, 0);
   const pomer = zaklad.w / zaklad.h;
   const sPopiskem = new Map<string, boolean>();
   if (jePriblizeno && sirka > 0) {
@@ -342,7 +349,7 @@ export default function MapaSbirky({
     ? (body.find((b) => b.id === aktivni.id) ?? null)
     : null;
 
-  function vrstva(polozky: MapaBod[], v: Vyrez, vlozka: boolean) {
+  function vrstva(polozky: MapaBod[], v: Vyrez, vlozka: string | null) {
     return polozky.map((b) => {
       const d = prumer(b.pocet, pohled.meritko * (vlozka ? 0.85 : 1));
       const jeAktivni = aktivni?.id === b.id;
@@ -400,7 +407,7 @@ export default function MapaSbirky({
     });
   }
 
-  function bublina(v: Vyrez, vlozka: boolean) {
+  function bublina(v: Vyrez, vlozka: string | null) {
     if (!aktivniBod || aktivni?.vlozka !== vlozka || tahne) return null;
     if (!vlozka && !vRozsahu(aktivniBod, v)) return null;
     const left = ((aktivniBod.x - v.x) / v.w) * 100;
@@ -515,14 +522,14 @@ export default function MapaSbirky({
           >
             {zakladna}
           </svg>
-          {vrstva(hlavniBody, vyrez, false)}
+          {vrstva(hlavniBody, vyrez, null)}
           {napoveda && (
             <div className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center bg-black/25 p-4 text-center text-sm font-medium text-white">
               Pro přiblížení podržte Ctrl (na Macu ⌘) a točte kolečkem
             </div>
           )}
         </div>
-        {bublina(vyrez, false)}
+        {bublina(vyrez, null)}
 
         <div className="absolute right-3 top-3 z-30 flex flex-col overflow-hidden rounded-lg border border-[var(--border)] shadow-sm">
           <button
@@ -591,27 +598,39 @@ export default function MapaSbirky({
           )}
         </div>
 
-        {pohled.vlozka && vlozkaBody.length > 0 && (
-          <div
-            className="absolute top-3 left-3 w-[20%] min-w-[96px] overflow-visible rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--border)_75%,var(--bg))] dark:bg-[var(--bg)] shadow-sm"
-            style={{
-              aspectRatio: `${pohled.vlozka.vyrez.w / pohled.vlozka.vyrez.h}`,
-            }}
-          >
-            <svg
-              viewBox={`${pohled.vlozka.vyrez.x} ${pohled.vlozka.vyrez.y} ${pohled.vlozka.vyrez.w} ${pohled.vlozka.vyrez.h}`}
-              data-pohled={pohled.klic}
-              className="mapa absolute inset-0 h-full w-full rounded-lg"
-              preserveAspectRatio="xMidYMid slice"
-              aria-hidden="true"
-            >
-              {zakladna}
-            </svg>
-            {vrstva(vlozkaBody, pohled.vlozka.vyrez, true)}
-            {bublina(pohled.vlozka.vyrez, true)}
-            <span className="absolute left-1.5 top-1 text-[10px] leading-tight text-[var(--text-soft)]">
-              {pohled.vlozka.popis}
-            </span>
+        {vlozky.length > 0 && (
+          <div className="absolute top-3 left-3 flex w-[20%] min-w-[96px] flex-col gap-2">
+            {vlozky.map((v) => (
+              <div
+                key={v.klic}
+                className={`relative overflow-visible rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--border)_75%,var(--bg))] dark:bg-[var(--bg)] shadow-sm ${
+                  aktivni?.vlozka === v.klic ? "z-30" : ""
+                }`}
+                style={{ aspectRatio: `${v.vyrez.w / v.vyrez.h}` }}
+              >
+                <svg
+                  viewBox={`${v.vyrez.x} ${v.vyrez.y} ${v.vyrez.w} ${v.vyrez.h}`}
+                  data-pohled={pohled.klic}
+                  className="mapa absolute inset-0 h-full w-full rounded-lg"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  {zakladna}
+                  {v.podklad && (
+                    <path
+                      d={v.podklad}
+                      className="mapa-zeme"
+                      data-kod="podklad"
+                    />
+                  )}
+                </svg>
+                {vrstva(v.body, v.vyrez, v.klic)}
+                {bublina(v.vyrez, v.klic)}
+                <span className="absolute left-1.5 top-1 text-[10px] leading-tight text-[var(--text-soft)]">
+                  {v.popis}
+                </span>
+              </div>
+            ))}
           </div>
         )}
       </div>

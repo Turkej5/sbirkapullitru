@@ -11,6 +11,7 @@ import {
   getPocetZemi,
   getZemeWithCounts,
 } from "@/lib/data";
+import { getCountryShape } from "@/lib/country-shapes";
 import { promitni, vyrezBodu, vyrezObdelniku } from "@/lib/mapa";
 import { MAPA_ZEME } from "@/lib/mapa-evropy";
 import { breadcrumbJsonLd, mapaJsonLd } from "@/lib/seo";
@@ -22,6 +23,31 @@ export const metadata: Metadata = {
 };
 
 const JIH_VLOZKY = 32;
+const VYCHOD_VLOZKY = 45;
+
+function obrysZeme(kod: string): string {
+  const tvar = getCountryShape(kod);
+  if (!tvar) return "";
+  return tvar.rings
+    .map(
+      (ring) =>
+        "M" +
+        ring
+          .map(([lon, lat]) => {
+            const { x, y } = promitni(lat, lon);
+            return `${Math.round(x)},${Math.round(y)}`;
+          })
+          .join("L") +
+        "Z",
+    )
+    .join("");
+}
+
+function vlozkaBodu(lat: number, lon: number): string | null {
+  if (lat < JIH_VLOZKY) return "jih";
+  if (lon > VYCHOD_VLOZKY) return "vychod";
+  return null;
+}
 
 export default function MapaPage() {
   const zeme = getZemeWithCounts();
@@ -41,47 +67,50 @@ export default function MapaPage() {
         zeme: { kod: z.kod, nazev: z.nazev, vlajka: z.vlajka },
         x,
         y,
-        vlozka: p.lat! < JIH_VLOZKY,
+        vlozka: vlozkaBodu(p.lat!, p.lon!),
       };
     });
 
   const hlavni = body.filter((b) => !b.vlozka);
-  const vlozka = body.filter((b) => b.vlozka);
+  const vlozky = ["jih", "vychod"]
+    .map((klic) => ({ klic, body: body.filter((b) => b.vlozka === klic) }))
+    .filter((v) => v.body.length > 0)
+    .map(({ klic, body: vBody }) => ({
+      klic,
+      vyrez: vyrezBodu(
+        vBody.flatMap((b) => [
+          { x: b.x - 260, y: b.y - 200 },
+          { x: b.x + 260, y: b.y + 200 },
+        ]),
+        0,
+      ),
+      popis: [
+        ...new Set(
+          vBody.map(
+            (b) =>
+              b.mesto?.match(/\(([^)]+)\)/)?.[1] ?? b.mesto ?? b.zeme.nazev,
+          ),
+        ),
+      ].join(", "),
+      podklad:
+        klic === "vychod"
+          ? [...new Set(vBody.map((b) => b.zeme.kod))].map(obrysZeme).join("")
+          : undefined,
+    }));
   const pohledy: MapaPohled[] = [
     {
       klic: "evropa",
       nazev: "Evropa",
       vyrez: vyrezBodu(hlavni, 0.06, 1.35),
       meritko: 0.65,
-      vlozka:
-        vlozka.length > 0
-          ? {
-              vyrez: vyrezBodu(
-                vlozka.flatMap((b) => [
-                  { x: b.x - 260, y: b.y - 200 },
-                  { x: b.x + 260, y: b.y + 200 },
-                ]),
-                0,
-              ),
-              popis: [
-                ...new Set(
-                  vlozka.map(
-                    (b) =>
-                      b.mesto?.match(/\(([^)]+)\)/)?.[1] ??
-                      b.mesto ??
-                      b.zeme.nazev,
-                  ),
-                ),
-              ].join(", "),
-            }
-          : null,
+      vlozky,
     },
     {
       klic: "cesko",
       nazev: "Česko",
       vyrez: vyrezObdelniku(48.45, 51.2, 11.95, 18.95),
       meritko: 1,
-      vlozka: null,
+      vlozky: [],
     },
   ];
 
