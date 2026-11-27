@@ -1611,13 +1611,13 @@
     "typ": "pivovarni"
   },
   {
-    "id": "pullitr-s-reliefem-krale",
-    "nazev_zobrazovany": "Půllitr s reliéfem krále",
-    "pivovar_id": null,
-    "zeme": "ostatni",
-    "fotka": "pullitr-s-reliefem-krale.webp",
+    "id": "gambrinus-13",
+    "nazev_zobrazovany": "Gambrinus (13)",
+    "pivovar_id": "gambrinus",
+    "zeme": "cz",
+    "fotka": "gambrinus-13.webp",
     "pridano": "2026-08-25",
-    "typ": "akcni"
+    "typ": "pivovarni"
   },
   {
     "id": "chotoviny",
@@ -1782,13 +1782,13 @@
     "typ": "pivovarni"
   },
   {
-    "id": "sklenice-bez-oznaceni-4",
-    "nazev_zobrazovany": "Sklenice bez označení",
-    "pivovar_id": null,
-    "zeme": "ostatni",
-    "fotka": "sklenice-bez-oznaceni-4.webp",
+    "id": "rohozec-3",
+    "nazev_zobrazovany": "Rohozec (3)",
+    "pivovar_id": "rohozec",
+    "zeme": "cz",
+    "fotka": "rohozec-3.webp",
     "pridano": "2026-08-25",
-    "typ": "akcni"
+    "typ": "pivovarni"
   },
   {
     "id": "svijany-4",
@@ -2052,13 +2052,13 @@
     "typ": "pivovarni"
   },
   {
-    "id": "sklenice-bez-oznaceni-6",
-    "nazev_zobrazovany": "Sklenice bez označení",
-    "pivovar_id": null,
-    "zeme": "ostatni",
-    "fotka": "sklenice-bez-oznaceni-6.webp",
+    "id": "staropramen-11",
+    "nazev_zobrazovany": "Staropramen (11)",
+    "pivovar_id": "staropramen",
+    "zeme": "cz",
+    "fotka": "staropramen-11.webp",
     "pridano": "2026-08-25",
-    "typ": "akcni"
+    "typ": "pivovarni"
   },
   {
     "id": "karlsberg",
@@ -2203,15 +2203,6 @@
     "fotka": "svijany-6.webp",
     "pridano": "2026-08-25",
     "typ": "pivovarni"
-  },
-  {
-    "id": "sklenice-bez-oznaceni-9",
-    "nazev_zobrazovany": "Sklenice bez označení",
-    "pivovar_id": null,
-    "zeme": "ostatni",
-    "fotka": "sklenice-bez-oznaceni-9.webp",
-    "pridano": "2026-08-25",
-    "typ": "akcni"
   },
   {
     "id": "staropramen-8",
