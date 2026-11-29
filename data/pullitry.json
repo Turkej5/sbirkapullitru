@@ -1693,7 +1693,7 @@
   },
   {
     "id": "pernstejn",
-    "nazev_zobrazovany": "Pernštejn",
+    "nazev_zobrazovany": "Pernštejn (1)",
     "pivovar_id": "pernstejn",
     "zeme": "cz",
     "fotka": "pernstejn.webp",
@@ -2815,5 +2815,95 @@
     "fotka": "statt-blumen-vtipny-pullitr.webp",
     "pridano": "2026-11-27",
     "typ": "akcni"
+  },
+  {
+    "id": "plzensky-prazdroj-11",
+    "nazev_zobrazovany": "Pilsner Urquell (11)",
+    "pivovar_id": "plzensky-prazdroj",
+    "zeme": "cz",
+    "fotka": "plzensky-prazdroj-11.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "ossegg",
+    "nazev_zobrazovany": "Ossegg",
+    "pivovar_id": "ossegg",
+    "zeme": "cz",
+    "fotka": "ossegg.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "zajic-myslivecka-sklenice",
+    "nazev_zobrazovany": "Zajíc (myslivecká sklenice)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "zajic-myslivecka-sklenice.webp",
+    "pridano": "2026-11-29",
+    "typ": "akcni"
+  },
+  {
+    "id": "tetrev-myslivecka-sklenice",
+    "nazev_zobrazovany": "Tetřev (myslivecká sklenice)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "tetrev-myslivecka-sklenice.webp",
+    "pridano": "2026-11-29",
+    "typ": "akcni"
+  },
+  {
+    "id": "orlovsky-pivovar",
+    "nazev_zobrazovany": "Orlovský pivovar",
+    "pivovar_id": "orlovsky-pivovar",
+    "zeme": "cz",
+    "fotka": "orlovsky-pivovar.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "kamzik-myslivecka-sklenice",
+    "nazev_zobrazovany": "Kamzík (myslivecká sklenice)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "kamzik-myslivecka-sklenice.webp",
+    "pridano": "2026-11-29",
+    "typ": "akcni"
+  },
+  {
+    "id": "srnec-myslivecka-sklenice",
+    "nazev_zobrazovany": "Srnec (myslivecká sklenice)",
+    "pivovar_id": null,
+    "zeme": "ostatni",
+    "fotka": "srnec-myslivecka-sklenice.webp",
+    "pridano": "2026-11-29",
+    "typ": "akcni"
+  },
+  {
+    "id": "amber",
+    "nazev_zobrazovany": "Browar Amber",
+    "pivovar_id": "amber",
+    "zeme": "pl",
+    "fotka": "amber.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "pernstejn-2",
+    "nazev_zobrazovany": "Pernštejn Porter (2)",
+    "pivovar_id": "pernstejn",
+    "zeme": "cz",
+    "fotka": "pernstejn-2.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
+  },
+  {
+    "id": "stella-artois-4",
+    "nazev_zobrazovany": "Stella Artois (4)",
+    "pivovar_id": "stella-artois",
+    "zeme": "be",
+    "fotka": "stella-artois-4.webp",
+    "pridano": "2026-11-29",
+    "typ": "pivovarni"
   }
 ]
